@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdf9f2; /* Oat Milk */
+  --foreground: #0f172a; /* slate-900 */
+  
+  /* Brand colors */
+  --color-primary: #1d56cf; /* Monday Blues */
+  --color-primary-hover: #1546b0;
+  --color-secondary: #0d9488; /* Teal */
+  --color-secondary-hover: #0f766e;
+  --color-accent: #1d56cf;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+}
+
+/* High contrast accessibility class */
+.high-contrast {
+  --background: #000000 !important;
+  --foreground: #ffffff !important;
+  --color-primary: #ffffff !important;
+  --color-primary-hover: #ffff00 !important;
+  --color-secondary: #ffff00 !important;
+  --color-secondary-hover: #ffff00 !important;
+  --color-accent: #ffff00 !important;
+  --color-muted: #e2e8f0 !important;
+  --color-border: #ffffff !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-hover: var(--color-primary-hover);
+  --color-brand-secondary: var(--color-secondary);
+  --color-brand-secondary-hover: var(--color-secondary-hover);
+  --color-brand-accent: var(--color-accent);
+  --font-sans: var(--font-switzer);
+  --font-mono: monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: font-size 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Accessibility Font Sizes */
+.text-scale-sm {
+  font-size: 14px;
+}
+.text-scale-md {
+  font-size: 16px;
+}
+.text-scale-lg {
+  font-size: 19px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Accessibility Focus Indicators */
+*:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* High contrast mode outline overrides */
+.high-contrast *:focus-visible {
+  outline: 3px solid #ffff00 !important;
+}
+
+/* Custom premium micro-animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+  }
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(20px) translateX(10px);
+  }
+}
+
+.animate-float-1 {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: float-medium 16s ease-in-out infinite;
+}
+
+.pulsing-dot {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .4;
+    transform: scale(1.2);
+  }
+}
+
+/* Premium Entry Animations */
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-left {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slow-zoom {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-reveal-up {
+  opacity: 0;
+  animation: reveal-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal-left {
+  opacity: 0;
+  animation: reveal-left 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf9f2; /* Oat Milk track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* soft slate thumb */
+  border-radius: 9999px;
+  border: 2px solid #fdf9f2; /* margin spacing */
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d56cf; /* Monday Blues highlight on hover */
+}
+
+/* Firefox support */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #fdf9f2;
+}
+
+/* Scroll Reveal System */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+
+
