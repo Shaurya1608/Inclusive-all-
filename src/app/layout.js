@@ -1,18 +1,10 @@
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const switzer = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Switzer_Complete/Switzer_Complete/Fonts/WEB/fonts/Switzer-Variable.woff2",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Switzer_Complete/Switzer_Complete/Fonts/WEB/fonts/Switzer-VariableItalic.woff2",
-      style: "italic",
-    }
-  ],
-  variable: "--font-switzer",
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: 'swap',
 });
 
 export const metadata = {
@@ -25,9 +17,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${switzer.variable} h-full antialiased`}
+      className={`${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );
 }
