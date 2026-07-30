@@ -66,7 +66,7 @@ export default function Modal({ modalOpen, setModalOpen, modalType, formData, se
             </div>
           ) : (
             <form onSubmit={handleFormSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
                   <input 
@@ -106,7 +106,7 @@ export default function Modal({ modalOpen, setModalOpen, modalType, formData, se
                 />
               </div>
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider mb-1">Institution Name</label>
                   <input 
