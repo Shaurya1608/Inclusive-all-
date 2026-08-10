@@ -121,10 +121,21 @@ export default function GalleryPage() {
                   onClick={() => setSelectedImage(image)}
                   className={`relative rounded-3xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-xl transition-all duration-300 ${image.span || 'col-span-1 row-span-1'}`}
                 >
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{ backgroundImage: `url('${image.src}')` }}
-                  />
+                  {image.type === 'video' ? (
+                    <video
+                      src={image.src}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      muted
+                      loop
+                      autoPlay
+                      playsInline
+                    />
+                  ) : (
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                      style={{ backgroundImage: `url('${image.src}')` }}
+                    />
+                  )}
                   {/* Gradient Overlay & Category Tag */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
                   
@@ -189,11 +200,20 @@ export default function GalleryPage() {
               className="relative max-w-6xl w-full max-h-[85vh] rounded-3xl overflow-hidden shadow-2xl bg-black border border-white/10"
               onClick={(e) => e.stopPropagation()} 
             >
-              <img 
-                src={selectedImage.src} 
-                alt={selectedImage.alt} 
-                className="w-full h-full object-contain max-h-[85vh]"
-              />
+              {selectedImage.type === 'video' ? (
+                <video 
+                  src={selectedImage.src} 
+                  controls
+                  autoPlay
+                  className="w-full h-full object-contain max-h-[85vh]"
+                />
+              ) : (
+                <img 
+                  src={selectedImage.src} 
+                  alt={selectedImage.alt} 
+                  className="w-full h-full object-contain max-h-[85vh]"
+                />
+              )}
               <div className="absolute bottom-0 inset-x-0 p-8 bg-gradient-to-t from-black via-black/80 to-transparent">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#0056FF] text-white text-xs font-bold tracking-wide mb-3">
                   {selectedImage.category}

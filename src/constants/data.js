@@ -81,5 +81,34 @@ export const galleryImages = [
     alt: "Teachers training workshop", 
     category: "Training",
     span: "col-span-1 row-span-1" 
+  },
+  { 
+    id: 9, 
+    src: "/others/circleplay2.jpg", 
+    alt: "Circle play", 
+    category: "Events",
+    span: "col-span-1 row-span-1" 
+  },
+  { 
+    id: 10, 
+    src: "/others/circleplay.jpg", 
+    alt: "Circle play 2", 
+    category: "Events",
+    span: "col-span-1 row-span-1" 
+  },
+  {
+    id: 11,
+    src: "/others/kendravidyalay.jpg",
+    alt: "Kendriya Vidyalaya Award Show",
+    category: "Events",
+    span: "col-span-1 row-span-1"
+  },
+  {
+    id: 12,
+    type: "video",
+    src: "/videos/WhatsApp Video 2026-07-31 at 1.06.50 AM.mp4",
+    alt: "Playful activity public orientation approach",
+    category: "Events",
+    span: "col-span-1 md:col-span-2 row-span-2"
   }
 ];

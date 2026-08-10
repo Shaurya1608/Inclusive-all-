@@ -34,7 +34,7 @@ const workshopsData = [
 
 export default function Workshops() {
   return (
-    <section id="workshops" className="w-full h-[100vh] bg-blue-50 flex flex-col justify-center relative overflow-hidden z-10 scroll-mt-16">
+    <section id="workshops" className="w-full min-h-screen py-20 lg:py-24 bg-blue-50 flex flex-col justify-center relative overflow-hidden z-10 scroll-mt-16">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-slate-50 rounded-full blur-[100px] pointer-events-none -z-10 transform translate-x-1/2 -translate-y-1/2"></div>
       
       <div className="max-w-[85rem] mx-auto px-6 w-full">
@@ -67,34 +67,63 @@ export default function Workshops() {
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 relative z-10 max-w-5xl mx-auto">
-          {workshopsData.map((workshop, index) => (
-            <motion.div
-              key={workshop.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.15, duration: 0.5 }}
-              className="group relative bg-white rounded-[1.25rem] p-6 border border-slate-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
-            >
-              {/* Top Gradient Line */}
-              <div className={`absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r ${workshop.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
-              
-              <div className={`w-12 h-12 rounded-xl ${workshop.bgLight} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
-                <div className={`${workshop.iconColor} transform scale-75`}>
-                  {workshop.icon}
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-center relative z-10 max-w-7xl mx-auto">
+          {/* Achievement Image Left */}
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="w-full lg:w-1/3 rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] relative group h-[350px] lg:h-[450px]"
+          >
+            <img 
+              src="/others/kendravidyalay.jpg" 
+              alt="Kendriya Vidyalaya Achievement" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <div className="absolute top-5 left-5 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3.5 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest flex items-center gap-2 shadow-lg shadow-orange-500/20">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              Achievement
+            </div>
+            
+            <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+              <h3 className="text-white text-xl lg:text-2xl font-bold mb-2 drop-shadow-md">Kendriya Vidyalaya Award</h3>
+              <p className="text-white/90 text-sm drop-shadow-md leading-relaxed">Recognized for conducting outstanding mental health awareness initiatives for students.</p>
+            </div>
+          </motion.div>
+
+          {/* Workshop Cards Right */}
+          <div className="w-full lg:w-2/3 grid md:grid-cols-3 gap-6">
+            {workshopsData.map((workshop, index) => (
+              <motion.div
+                key={workshop.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15, duration: 0.5 }}
+                className="group relative bg-white rounded-[1.25rem] p-6 border border-slate-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
+              >
+                {/* Top Gradient Line */}
+                <div className={`absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r ${workshop.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+                
+                <div className={`w-12 h-12 rounded-xl ${workshop.bgLight} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
+                  <div className={`${workshop.iconColor} transform scale-75`}>
+                    {workshop.icon}
+                  </div>
                 </div>
-              </div>
-              
-              <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#0056FF] transition-colors">
-                {workshop.title}
-              </h3>
-              
-              <p className="text-slate-600 leading-relaxed text-[13px] md:text-[14px] flex-grow">
-                {workshop.description}
-              </p>
-            </motion.div>
-          ))}
+                
+                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#0056FF] transition-colors">
+                  {workshop.title}
+                </h3>
+                
+                <p className="text-slate-600 leading-relaxed text-[13px] md:text-[14px] flex-grow">
+                  {workshop.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
