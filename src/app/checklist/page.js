@@ -660,19 +660,19 @@ export default function ChecklistPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* ── HERO HEADER (always visible) ── */}
-          <div className="text-center mb-10">
-            <div className="w-14 h-14 bg-[#0056FF]/10 text-[#0056FF] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
-              <FileText className="w-7 h-7" />
+          <div className="text-center mb-8">
+            <div className="w-12 h-12 bg-[#0056FF]/10 text-[#0056FF] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <FileText className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight mb-2">
               Developmental <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2277FF] to-[#0056FF]">Checklist</span>
             </h1>
             <p className="text-slate-500 text-sm font-medium max-w-xl mx-auto mb-4">
               Age-wise milestones &amp; red flags — Birth to 5 years
             </p>
-            <div className="bg-amber-50/80 border border-amber-200/60 rounded-xl p-3 flex items-start gap-2.5 max-w-2xl mx-auto text-left shadow-sm">
+            <div className="bg-amber-50/80 border border-amber-200/60 rounded-xl p-2.5 flex items-start gap-2 max-w-2xl mx-auto text-left shadow-sm">
               <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <p className="text-[12px] leading-relaxed text-amber-800 font-medium">
+              <p className="text-[11.5px] leading-relaxed text-amber-800 font-medium">
                 <strong className="font-bold">Important:</strong> This tool helps parents and educators track early developmental milestones. It is <strong>not a medical diagnosis</strong>. Please consult a specialist for professional evaluation.
               </p>
             </div>
@@ -704,13 +704,13 @@ export default function ChecklistPage() {
           ════════════════════════════════════════════════════════════════ */}
           {step === STEP_AGE && (
             <div className="animate-fade-in-up">
-              <h2 className="text-center text-base font-bold text-slate-700 mb-5">Select your child's age group</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto">
+              <h2 className="text-center text-sm font-bold text-slate-700 mb-4">Select your child's age group</h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
                 {AGE_GROUPS.map((group) => (
                   <button
                     key={group.id}
                     onClick={() => handleAgeSelect(group.id)}
-                    className="group relative flex flex-col items-center gap-2 p-5 rounded-2xl border-2 bg-white hover:border-current transition-all duration-200 hover:shadow-lg hover:-translate-y-1 cursor-pointer text-center"
+                    className="group relative flex flex-col items-center gap-1.5 p-4 rounded-2xl border-2 bg-white hover:border-current transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer text-center"
                     style={{ borderColor: group.border, "--hover-color": group.color }}
                   >
                     {/* Overlay — rendered FIRST so content layers above it */}
@@ -719,9 +719,9 @@ export default function ChecklistPage() {
                       style={{ background: group.bg }}
                     />
                     {/* Content — wrapped in relative so it stacks above the overlay */}
-                    <div className="relative flex flex-col items-center gap-2 w-full">
-                      <span className="text-3xl">{group.icon}</span>
-                      <span className="text-sm font-extrabold text-slate-800">{group.label}</span>
+                    <div className="relative flex flex-col items-center gap-1.5 w-full">
+                      <span className="text-2xl">{group.icon}</span>
+                      <span className="text-[13px] font-extrabold text-slate-800">{group.label}</span>
                       {group.redFlagsOnly && (
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
                           Red Flags
