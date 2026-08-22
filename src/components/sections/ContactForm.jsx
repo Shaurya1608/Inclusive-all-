@@ -3,14 +3,39 @@ import { Mail, Phone, Building } from 'lucide-react';
 
 export default function ContactForm() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [formData, setFormData] = useState({
-    name: "", email: "", phone: "", orgName: "",
-    orgType: "School / College", interest: "Accessibility Audit", message: ""
+    firstName: "", lastName: "", email: "", message: ""
   });
 
-  const handleFormSubmit = (e) => {
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setIsSending(true);
+
+    try {
+      const res = await fetch("/api/send-contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setFormSubmitted(true);
+        setFormData({ firstName: "", lastName: "", email: "", message: "" });
+      } else {
+        alert("There was an error submitting your message. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Network error. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -48,61 +73,99 @@ export default function ContactForm() {
                 </p>
               </div>
 
-
             </div>
 
             {/* Right Column: Form */}
             <div className="md:col-span-6 md:col-start-7 reveal-item delay-300">
-              <form onSubmit={handleFormSubmit} className="space-y-8">
-                <div className="grid sm:grid-cols-2 gap-8">
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">First Name (required)</label>
-                    <input 
-                      type="text" 
-                      required 
-                      className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
-                      placeholder="Jane"
-                    />
+              {formSubmitted ? (
+                <div className="bg-white p-8 border border-slate-200 shadow-sm flex flex-col items-center justify-center text-center">
+                  <div className="w-16 h-16 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center mb-4 border border-teal-200">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
                   </div>
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Last Name</label>
-                    <input 
-                      type="text" 
-                      className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
-                      placeholder="Doe"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email (required)</label>
-                  <input 
-                    type="email" 
-                    required 
-                    className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
-                    placeholder="jane@organization.com"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Message (required)</label>
-                  <textarea 
-                    required 
-                    rows={4}
-                    className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors resize-none"
-                    placeholder="Tell us about your campus or project requirements..."
-                  />
-                </div>
-
-                <div className="pt-4">
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Message Sent Successfully!</h3>
+                  <p className="text-slate-600 text-sm">Thank you for reaching out. We will get back to you shortly.</p>
                   <button 
-                    type="submit"
-                    className="bg-[#1d56cf] hover:bg-[#1546b0] text-white py-4 px-10 text-xs font-black tracking-widest uppercase transition-all shadow-md shadow-[#1d56cf]/10 hover:scale-[1.01] active:scale-95 cursor-pointer"
+                    onClick={() => setFormSubmitted(false)}
+                    className="mt-6 text-[#1d56cf] font-bold text-sm hover:underline"
                   >
-                    Submit
+                    Send another message
                   </button>
                 </div>
-              </form>
+              ) : (
+                <form onSubmit={handleFormSubmit} className="space-y-8">
+                  <div className="grid sm:grid-cols-2 gap-8">
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">First Name (required)</label>
+                      <input 
+                        type="text" 
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleInputChange}
+                        required 
+                        className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
+                        placeholder="Jane"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Last Name</label>
+                      <input 
+                        type="text" 
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleInputChange}
+                        className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
+                        placeholder="Doe"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email (required)</label>
+                    <input 
+                      type="email" 
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required 
+                      className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors"
+                      placeholder="jane@organization.com"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Message (required)</label>
+                    <textarea 
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      required 
+                      rows={4}
+                      className="w-full bg-transparent border-b border-slate-200 focus:border-[#1d56cf] outline-none py-2 text-slate-800 font-light text-sm transition-colors resize-none"
+                      placeholder="Tell us about your campus or project requirements..."
+                    />
+                  </div>
+
+                  <div className="pt-4">
+                    <button 
+                      type="submit"
+                      disabled={isSending}
+                      className="bg-[#1d56cf] hover:bg-[#1546b0] text-white py-4 px-10 text-xs font-black tracking-widest uppercase transition-all shadow-md shadow-[#1d56cf]/10 hover:scale-[1.01] active:scale-95 cursor-pointer disabled:opacity-70 disabled:pointer-events-none flex items-center gap-2"
+                    >
+                      {isSending ? (
+                        <>
+                          <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                          </svg>
+                          Sending...
+                        </>
+                      ) : (
+                        "Submit"
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>

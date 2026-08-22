@@ -1,0 +1,61 @@
+import { Resend } from "resend";
+
+export async function POST(request) {
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const body = await request.json();
+    const { firstName, lastName, email, message } = body;
+
+    if (!email) {
+      return Response.json({ error: "Email address is required" }, { status: 400 });
+    }
+
+    const html = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <div style="max-width:600px;margin:0 auto;padding:32px 16px;">
+    <div style="background:linear-gradient(135deg,#1d4ed8,#0056FF);border-radius:16px 16px 0 0;padding:32px 28px;text-align:center;">
+      <p style="margin:0 0 4px 0;font-size:11px;font-weight:700;letter-spacing:2px;color:#93c5fd;text-transform:uppercase;">InclusivAll Partnerships</p>
+      <h1 style="margin:0;font-size:22px;font-weight:800;color:#ffffff;">New Contact Form Message</h1>
+    </div>
+    <div style="background:#ffffff;padding:24px 28px;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
+      <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+        <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;width:40%;">Name</td><td style="padding:8px 12px;font-size:14px;color:#111827;font-weight:700;">${firstName || "-"} ${lastName || ""}</td></tr>
+        <tr><td style="padding:8px 12px;font-size:12px;color:#6b7280;font-weight:600;">Email</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${email || "-"}</td></tr>
+      </table>
+      
+      ${message ? `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:20px 0;">
+        <h4 style="margin:0 0 8px 0;font-size:14px;color:#374151;font-weight:700;">Message</h4>
+        <p style="margin:0;font-size:13px;color:#6b7280;line-height:1.6;white-space:pre-wrap;">${message}</p>
+      </div>` : ''}
+    </div>
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:0 0 16px 16px;padding:16px 28px;">
+      <p style="margin:0;font-size:12px;color:#92400e;line-height:1.6;">
+        This is an automated notification from the InclusivAll platform.
+      </p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    // Send confirmation to user
+    const { data, error } = await resend.emails.send({
+      from: "InclusivAll <onboarding@resend.dev>",
+      to: [email],
+      subject: `We've received your message!`,
+      html,
+    });
+
+    if (error) {
+      console.error("Resend error:", error);
+      return Response.json({ error: error.message }, { status: 500 });
+    }
+
+    return Response.json({ success: true, id: data?.id });
+  } catch (err) {
+    console.error("API error:", err);
+    return Response.json({ error: err.message }, { status: 500 });
+  }
+}

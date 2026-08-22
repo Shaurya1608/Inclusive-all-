@@ -28,15 +28,141 @@ import Modal from "../../components/ui/Modal";
 
 const AGE_GROUPS = [
   {
+    id: "1-3m",
+    label: "1–3 Months",
+    icon: "👶",
+    color: "#a855f7",
+    bg: "#faf5ff",
+    border: "#f3e8ff",
+    redFlagsOnly: false,
+    categories: [
+      {
+        id: "movement",
+        title: "Movement",
+        icon: "🏃",
+        items: [
+          "Raises head and cheek when lying on stomach (3 mos.)",
+          "Supports upper body with arms when lying on stomach (3 mos.)",
+          "Stretches legs out when lying on stomach or back (2-3 mos.)",
+          "Opens and shuts hands (2-3 mos.)",
+          "Pushes down on his legs when his feet are placed on firm surface (3 mos.)"
+        ]
+      },
+      {
+        id: "visual",
+        title: "Visual",
+        icon: "👀",
+        items: [
+          "Watches face intently (2-3 mos.)",
+          "Follows moving objects (2 mos.)",
+          "Recognizes familiar objects and people at a distance (3 mos.)",
+          "Starts using hands and eyes in coordination (3 mos.)"
+        ]
+      },
+      {
+        id: "hearing_speech",
+        title: "Hearing and Speech",
+        icon: "🗣️",
+        items: [
+          "Smiles at the sound of voice (2-3 mos.)",
+          "Cooing noises; vocal play (begins at 3 mos.)",
+          "Attends to sound (1-3 mos.)",
+          "Startles to loud noise (1-3 mos.)"
+        ]
+      },
+      {
+        id: "social_emotional",
+        title: "Social/Emotional",
+        icon: "🤝",
+        items: [
+          "Begins to develop a social smile (1-3 mos.)",
+          "Enjoys playing with other people and may cry when playing stops (2-3 mos.)",
+          "Becomes more communicative and expressive with face and body (2-3 mos.)",
+          "Imitates some movements and facial expressions"
+        ]
+      }
+    ],
+    redFlags: [
+      "Doesn't seem to respond to loud noises",
+      "Doesn't follow moving objects with eyes by 2 to 3 months",
+      "Doesn't smile at the sound of your voice by 2 months",
+      "Doesn't grasp and hold objects by 3 months",
+      "Doesn't smile at people by 3 months",
+      "Cannot support head well at 3 months",
+      "Doesn't reach for and grasp toys by 3 to 4 months",
+      "Doesn't bring objects to mouth by 4 months",
+      "Doesn't push down with legs when feet are placed on a firm surface by 4 months",
+      "Has trouble moving one or both eyes in all directions",
+      "Crosses eyes most of the time (occasional crossing of the eyes is normal in these first months)"
+    ]
+  },
+  {
     id: "4-7m",
     label: "4–7 Months",
     icon: "🍼",
     color: "#8b5cf6",
     bg: "#f5f3ff",
     border: "#ede9fe",
-    hasChecklistOnly: false,
-    redFlagsOnly: true,
-    categories: [],
+    redFlagsOnly: false,
+    categories: [
+      {
+        id: "movement",
+        title: "Movement",
+        icon: "🏃",
+        items: [
+          "Pushes up on extended arms (5 mos.)",
+          "Pulls to sitting with no head lag (5 mos.)",
+          "Sits with support of his hands (5-6 mos.)",
+          "Sits unsupported for short periods (6-8 mos.)",
+          "Supports whole weight on legs (6-7 mos.)",
+          "Grasps feet (6 mos.)",
+          "Transfers objects from hand to hand (6-7 mos.)",
+          "Uses raking grasp (not pincer) (6 mos.)"
+        ]
+      },
+      {
+        id: "visual",
+        title: "Visual",
+        icon: "👀",
+        items: [
+          "Looks for toy beyond tracking range (5-6 mos.)",
+          "Tracks moving objects with ease (4-7 mos.)",
+          "Grasps objects dangling in front of him (5-6 mos.)",
+          "Looks for fallen toys (5-7 mos.)"
+        ]
+      },
+      {
+        id: "language",
+        title: "Language",
+        icon: "💬",
+        items: [
+          "Distinguishes emotions by tone of voice (4-7 mos.)",
+          "Responds to sound by making sounds (4-6 mos.)",
+          "Uses voice to express joy and displeasure (4-6 mos.)",
+          "Syllable repetition begins (5-7 mos.)"
+        ]
+      },
+      {
+        id: "cognitive",
+        title: "Cognitive",
+        icon: "🧠",
+        items: [
+          "Finds partially hidden objects (6-7 mos.)",
+          "Explores with hands and mouth (4-7 mos.)",
+          "Struggles to get objects that are out of reach (5-7 mos.)"
+        ]
+      },
+      {
+        id: "social_emotional",
+        title: "Social Emotional",
+        icon: "🤝",
+        items: [
+          "Enjoys social play (4-7 mos.)",
+          "Interested in mirror images (5-7 mos.)",
+          "Responds to other people's expression of emotion (4-7 mos.)"
+        ]
+      }
+    ],
     redFlags: [
       "Seems very stiff, tight muscles",
       "Seems very floppy, like a rag doll",
@@ -801,27 +927,15 @@ export default function ChecklistPage() {
                       className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0056FF] focus:ring-2 focus:ring-[#0056FF]/20 transition-all"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Mobile Number</label>
-                      <input
-                        type="tel"
-                        value={childInfo.mobile}
-                        onChange={(e) => setChildInfo({ ...childInfo, mobile: e.target.value })}
-                        placeholder="e.g. 9876543210"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0056FF] focus:ring-2 focus:ring-[#0056FF]/20 transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Email Address</label>
-                      <input
-                        type="email"
-                        value={childInfo.email}
-                        onChange={(e) => setChildInfo({ ...childInfo, email: e.target.value })}
-                        placeholder="e.g. name@example.com"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0056FF] focus:ring-2 focus:ring-[#0056FF]/20 transition-all"
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Mobile Number</label>
+                    <input
+                      type="tel"
+                      value={childInfo.mobile}
+                      onChange={(e) => setChildInfo({ ...childInfo, mobile: e.target.value })}
+                      placeholder="e.g. 9876543210"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0056FF] focus:ring-2 focus:ring-[#0056FF]/20 transition-all"
+                    />
                   </div>
                   <div className="flex gap-3 pt-2">
                     <button

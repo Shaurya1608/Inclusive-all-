@@ -7,17 +7,38 @@ export default function Modal({ modalOpen, setModalOpen, modalType, formData, se
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleFormSubmit = (e) => {
+  const [isSending, setIsSending] = React.useState(false);
+
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setModalOpen(false);
-      setFormSubmitted(false);
-      const demoSection = document.getElementById('funnel-demo');
-      if (demoSection) {
-        demoSection.scrollIntoView({ behavior: 'smooth' });
+    setIsSending(true);
+
+    try {
+      const res = await fetch("/api/send-audit-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setFormSubmitted(true);
+        setTimeout(() => {
+          setModalOpen(false);
+          setFormSubmitted(false);
+          const demoSection = document.getElementById('funnel-demo');
+          if (demoSection) {
+            demoSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 2000);
+      } else {
+        alert("There was an error submitting your request. Please try again.");
       }
-    }, 2000);
+    } catch (err) {
+      console.error(err);
+      alert("Network error. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   if (!modalOpen) return null;
@@ -149,9 +170,20 @@ export default function Modal({ modalOpen, setModalOpen, modalType, formData, se
 
               <button 
                 type="submit"
-                className="w-full py-3 bg-[#1d56cf] hover:bg-[#1546b0] text-white rounded-xl shadow-lg shadow-[#1d56cf]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 font-bold text-sm uppercase tracking-wider mt-4"
+                disabled={isSending}
+                className="w-full flex items-center justify-center gap-2 py-3 bg-[#1d56cf] hover:bg-[#1546b0] text-white rounded-xl shadow-lg shadow-[#1d56cf]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 font-bold text-sm uppercase tracking-wider mt-4 disabled:opacity-70 disabled:pointer-events-none"
               >
-                Confirm Request
+                {isSending ? (
+                  <>
+                    <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                    </svg>
+                    Sending...
+                  </>
+                ) : (
+                  "Confirm Request"
+                )}
               </button>
             </form>
           )}

@@ -72,12 +72,11 @@ export async function POST(request) {
     </div>
     <div style="background:#ffffff;padding:24px 28px;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
       <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
-        <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;width:40%;">Child's Name</td><td style="padding:8px 12px;font-size:14px;color:#111827;font-weight:700;">${childName || "-"}</td></tr>
+        <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;">Child's Name</td><td style="padding:8px 12px;font-size:14px;color:#111827;font-weight:700;">${childName || "-"}</td></tr>
         <tr><td style="padding:8px 12px;font-size:12px;color:#6b7280;font-weight:600;">Date of Birth</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${dob || "-"}</td></tr>
         <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;">Parent / Guardian</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${guardian || "-"}</td></tr>
         <tr><td style="padding:8px 12px;font-size:12px;color:#6b7280;font-weight:600;">Mobile Number</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${mobile || "-"}</td></tr>
-        <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;">Email Address</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${email || "-"}</td></tr>
-        <tr><td style="padding:8px 12px;font-size:12px;color:#6b7280;font-weight:600;">Date Observed</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${dateObserved || "-"}</td></tr>
+        <tr><td style="padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280;font-weight:600;">Date Observed</td><td style="padding:8px 12px;font-size:14px;color:#374151;">${dateObserved || "-"}</td></tr>
       </table>
       <div style="margin:20px 0;padding:16px;background:#eff6ff;border-radius:12px;border:1px solid #bfdbfe;text-align:center;">
         <p style="margin:0;font-size:28px;font-weight:900;color:#1d4ed8;">${totalChecked} <span style="font-size:16px;color:#6b7280;">/ ${totalItems}</span></p>
