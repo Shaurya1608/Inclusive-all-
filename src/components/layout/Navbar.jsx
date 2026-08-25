@@ -1,8 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
-
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar({ navItems, activeTab, setActiveTab, mobileMenuOpen, setMobileMenuOpen, openModal }) {
   const getRoute = (item) => {
@@ -17,61 +17,68 @@ export default function Navbar({ navItems, activeTab, setActiveTab, mobileMenuOp
   };
 
   return (
-    <div className="sticky top-0 z-50 w-full animate-fade-in-up">
+    <div className="sticky top-0 z-50 w-full">
       {/* 
         Ultra-clean B2B Glassmorphism
       */}
-      <header className="w-full bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm transition-all duration-300">
-        <div className="max-w-[85rem] mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <header className="w-full bg-white/70 backdrop-blur-2xl border-b border-white/40 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.05)] transition-all duration-300">
+        <div className="max-w-[85rem] mx-auto px-5 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group" aria-label="InclusivAll Homepage">
-            <div className="bg-white rounded-lg p-1.5 border border-slate-100 shadow-[0_2px_8px_-2px_rgba(0,86,255,0.12)] transition-transform duration-300 group-hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#0056FF] outline-none">
+          <Link href="/" className="flex items-center gap-2 group" aria-label="InclusivAll Homepage">
+            <div className="relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105 focus-visible:ring-2 focus-visible:ring-blue-600 outline-none rounded-lg p-1">
               <Image 
                 src="/logo/inclusive-logo.png" 
                 alt="InclusivAll Logo" 
-                width={120}
-                height={32}
-                className="h-6 w-auto object-contain"
+                width={140}
+                height={40}
+                className="h-7 sm:h-8 w-auto object-contain"
               />
             </div>
-            <span className="text-base lg:text-lg font-extrabold tracking-tight text-black">
+            <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 drop-shadow-sm hidden sm:block">
               InclusivAll
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-3" aria-label="Main Navigation">
             {navItems.map((item) => (
               <Link
                 key={item}
                 href={getRoute(item)}
                 onClick={() => setActiveTab(item)}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold tracking-wide transition-all duration-300 ${
-                  activeTab === item 
-                    ? "bg-slate-100 text-[#0056FF]" 
-                    : "text-slate-500 hover:text-black hover:bg-slate-50"
-                }`}
+                className="relative px-4 py-2 rounded-full text-[13px] font-bold tracking-wide transition-colors duration-300"
               >
-                {item}
+                {activeTab === item && (
+                  <motion.div
+                    layoutId="activeTab"
+                    className="absolute inset-0 bg-blue-50/80 rounded-full -z-10"
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
+                <span className={activeTab === item ? "text-blue-700" : "text-slate-500 hover:text-slate-900"}>
+                  {item}
+                </span>
               </Link>
             ))}
           </nav>
 
           {/* Action Link & Contacts */}
-          <div className="hidden lg:flex items-center gap-3 text-[13px] font-bold">
-            <Link 
-              href="/#contact"
-              className="px-5 py-2.5 rounded-lg bg-[#0056FF] text-white hover:bg-[#2277FF] shadow-[0_4px_14px_0_rgba(0,86,255,0.39)] hover:shadow-[0_6px_20px_rgba(34,119,255,0.23)] transition-all duration-300 cursor-pointer"
-            >
-              Contact Us
-            </Link>
+          <div className="hidden lg:flex items-center gap-4 text-[13px] font-bold">
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link 
+                href="/#contact"
+                className="px-6 py-2.5 sm:px-7 sm:py-3 rounded-full bg-blue-600 text-white hover:bg-blue-700 shadow-[0_4px_12px_-3px_rgba(37,99,235,0.4)] hover:shadow-[0_8px_16px_-3px_rgba(37,99,235,0.5)] transition-all duration-300 cursor-pointer flex items-center justify-center"
+              >
+                Contact Us
+              </Link>
+            </motion.div>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-600 hover:text-[#0056FF] transition-colors focus:outline-none bg-slate-100/50 hover:bg-slate-100 rounded-lg"
+            className="lg:hidden p-2 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none bg-slate-50 hover:bg-slate-100 rounded-full"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -79,38 +86,50 @@ export default function Navbar({ navItems, activeTab, setActiveTab, mobileMenuOp
         </div>
       </header>
 
-      {/* Mobile Dropdown Menu */}
-      <div className={`lg:hidden w-full bg-white border-b border-slate-200 shadow-md transition-all duration-300 ${mobileMenuOpen ? 'block' : 'hidden'}`}>
-        <div className="px-5 py-6 flex flex-col gap-4">
-          <nav className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <Link
-                key={item}
-                href={getRoute(item)}
-                onClick={() => {
-                  setActiveTab(item);
-                  setMobileMenuOpen(false);
-                }}
-                className="px-4 py-3 rounded-xl text-sm font-bold tracking-wide text-slate-600 hover:text-[#0056FF] hover:bg-slate-50 transition-colors"
+      {/* Mobile Dropdown Menu (Animated) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden absolute top-full left-0 w-full bg-white/90 backdrop-blur-2xl border-b border-slate-200/50 shadow-xl overflow-hidden"
+          >
+            <div className="px-6 py-8 flex flex-col gap-6">
+              <nav className="flex flex-col gap-3">
+                {navItems.map((item) => (
+                  <Link
+                    key={item}
+                    href={getRoute(item)}
+                    onClick={() => {
+                      setActiveTab(item);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-5 py-3.5 rounded-2xl text-sm font-bold tracking-wide transition-colors ${
+                      activeTab === item 
+                        ? "bg-blue-50 text-blue-700" 
+                        : "text-slate-600 hover:text-blue-600 hover:bg-slate-50/80"
+                    }`}
+                  >
+                    {item}
+                  </Link>
+                ))}
+              </nav>
+              
+              <div className="h-px w-full bg-slate-100"></div>
+              
+              <Link 
+                href="/#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-4 rounded-2xl bg-blue-600 text-white hover:bg-blue-700 text-center font-semibold text-sm shadow-[0_4px_12px_-3px_rgba(37,99,235,0.4)]"
               >
-                {item}
+                Contact Us
               </Link>
-            ))}
-          </nav>
-          
-          <div className="h-px w-full bg-slate-100 my-2"></div>
-          
-          <div className="flex flex-col gap-3 mt-2">
-            <Link 
-              href="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 rounded-xl bg-[#0056FF] text-white hover:bg-[#2277FF] text-center font-semibold text-sm shadow-[0_4px_14px_0_rgba(0,86,255,0.39)]"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

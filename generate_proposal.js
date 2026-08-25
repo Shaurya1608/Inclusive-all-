@@ -5,8 +5,8 @@ async function createProposal() {
   try {
     const pdfDoc = await PDFDocument.create();
 
-    const img1Bytes = fs.readFileSync('public/Harmony Hub Brochure — Editable Text - Inside (Mission & Programs) (1).png');
-    const img2Bytes = fs.readFileSync('public/Harmony Hub Brochure — Editable Text - Outside (Contact & CTA) (1).png');
+    const img1Bytes = fs.readFileSync('public/InclusivAll Brochure - Inside (Mission & Programs).png');
+    const img2Bytes = fs.readFileSync('public/InclusivAll Brochure - Outside (Contact & CTA).png');
 
     const img1 = await pdfDoc.embedPng(img1Bytes);
     const img2 = await pdfDoc.embedPng(img2Bytes);
