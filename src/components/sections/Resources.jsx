@@ -19,7 +19,7 @@ export default function Resources({ selectedNurtureEmail, setSelectedNurtureEmai
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <article className="bg-[#1d56cf]/5 border border-[#1d56cf]/10 hover:border-[#1d56cf]/30 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all duration-300 group reveal-item delay-100">
               <div className="p-6">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#1d56cf] block mb-2 font-mono">Legislative Compliance</span>
@@ -70,6 +70,24 @@ export default function Resources({ selectedNurtureEmail, setSelectedNurtureEmai
                 <span className="text-[11px] text-slate-400">6 min read</span>
                 <a href="#resources" className="text-xs font-bold text-[#1d56cf] hover:text-[#1546b0] inline-flex items-center gap-1 group">
                   Read Article <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+            </article>
+
+            <article className="bg-[#1d56cf]/5 border border-[#1d56cf]/10 hover:border-[#1d56cf]/30 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all duration-300 group reveal-item delay-400">
+              <div className="p-6">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#1d56cf] block mb-2 font-mono">Download</span>
+                <h3 className="font-bold text-base text-slate-900 mb-3 leading-snug">
+                  Harmony Hub Brochure
+                </h3>
+                <p className="text-slate-500 text-xs leading-relaxed font-light mb-4">
+                  Download our complete brochure containing program details, contact information, and actionable steps.
+                </p>
+              </div>
+              <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+                <span className="text-[11px] text-slate-400">Image file</span>
+                <a href="/Harmony Hub Brochure — Editable Text - Outside (Contact & CTA).png" download="Harmony_Hub_Brochure.png" className="text-xs font-bold text-[#1d56cf] hover:text-[#1546b0] inline-flex items-center gap-1 group">
+                  Download <Download className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
                 </a>
               </div>
             </article>

@@ -51,7 +51,8 @@ export default function ChecklistDownload() {
                     <p className="text-slate-500 text-sm">Self-assess your campus readiness.</p>
                   </div>
                   <a
-                    href="#checklist"
+                    href="/Developmental-Checklists.pdf"
+                    download="Free_Audit_Checklist.pdf"
                     className="shrink-0 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-sm"
                   >
                     Download
@@ -66,7 +67,9 @@ export default function ChecklistDownload() {
                     <p className="text-slate-500 text-sm">Detailed collaboration framework.</p>
                   </div>
                   <a
-                    href="#proposal"
+                    href="/Partnership_Proposal.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="shrink-0 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all shadow-sm"
                   >
                     View Proposal
