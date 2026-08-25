@@ -26,7 +26,7 @@ export default function Gallery() {
   };
 
   return (
-    <section id="gallery" className="w-full bg-blue-50 min-h-[100vh] flex flex-col justify-center py-16 md:py-24 scroll-mt-20 relative overflow-hidden z-0">
+    <section id="gallery" className="w-full bg-blue-50 min-h-[90vh] flex flex-col justify-center py-12 md:py-16 scroll-mt-20 relative overflow-hidden z-0">
       {/* Subtle Premium Background Glow */}
       <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[#E3E7FC]/50 rounded-full blur-[100px] pointer-events-none -z-10"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-white/60 rounded-full blur-[120px] pointer-events-none -z-10"></div>
@@ -38,7 +38,7 @@ export default function Gallery() {
           viewport={{ once: true }}
           className="flex items-center justify-center gap-2 mb-4"
         >
-          <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-md border border-[#E3E7FC] bg-[#E3E7FC]/50 backdrop-blur-md text-[11px] font-bold tracking-widest text-[#0056FF] uppercase shadow-sm">
+          <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-md border border-[#E3E7FC] bg-[#E3E7FC]/50 backdrop-blur-md text-[9px] sm:text-[10px] font-bold tracking-widest text-[#0056FF] uppercase shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse"></span> Impact in Action
           </div>
         </motion.div>
@@ -49,12 +49,12 @@ export default function Gallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mb-10 text-center"
+          className="mb-8 text-center"
         >
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
             Our <span className="text-[#0056FF] relative inline-block">Gallery</span>
           </h2>
-          <p className="mt-4 text-slate-500 font-medium max-w-xl mx-auto text-[13px] md:text-[14px] leading-relaxed">
+          <p className="mt-3 text-slate-500 font-medium max-w-lg mx-auto text-xs md:text-[13px] leading-relaxed">
             Take a look at the real-world impact of our accessible infrastructure, inclusive teaching practices, and the happy faces of the children we serve.
           </p>
         </motion.div>
@@ -65,7 +65,7 @@ export default function Gallery() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[200px] relative z-10"
+          className="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[160px] md:auto-rows-[140px] lg:auto-rows-[160px] relative z-10 max-w-5xl mx-auto"
         >
           {galleryImages.map((image) => (
             <motion.div
