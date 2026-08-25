@@ -86,7 +86,7 @@ export default function Resources({ selectedNurtureEmail, setSelectedNurtureEmai
               </div>
               <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-[11px] text-slate-400">Image file</span>
-                <a href="/Harmony Hub Brochure — Editable Text - Outside (Contact & CTA).png" download="Harmony_Hub_Brochure.png" className="text-xs font-bold text-[#1d56cf] hover:text-[#1546b0] inline-flex items-center gap-1 group">
+                <a href="/Harmony Hub Brochure — Editable Text - Outside (Contact & CTA) (1).png" download="Harmony_Hub_Brochure.png" className="text-xs font-bold text-[#1d56cf] hover:text-[#1546b0] inline-flex items-center gap-1 group">
                   Download <Download className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
                 </a>
               </div>
